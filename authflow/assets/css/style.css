@@ -1,0 +1,938 @@
+/* ==============================================
+   AUTHFLOW — CSS PRINCIPAL
+   Architecture : Variables → Reset → Layout →
+   Components → Animations → Media Queries
+   ============================================== */
+
+/* ──────────────────────────────────────────────
+   1. VARIABLES CSS (Design Tokens)
+   ────────────────────────────────────────────── */
+:root {
+  /* Palette principale */
+  --color-primary:      #6c63ff;
+  --color-primary-dark: #5548e0;
+  --color-primary-light:#8b84ff;
+  --color-accent:       #ff6584;
+
+  /* Texte */
+  --color-text:         #2d2d2d;
+  --color-text-muted:   #888;
+  --color-text-light:   #fff;
+
+  /* Surfaces */
+  --color-bg:           #f0f2ff;
+  --color-surface:      #ffffff;
+  --color-input-bg:     #f1f1f7;
+  --color-border:       #e0e0ee;
+
+  /* États */
+  --color-success:      #22c55e;
+  --color-warning:      #f59e0b;
+  --color-error:        #ef4444;
+
+  /* Social */
+  --color-google:    #db4437;
+  --color-facebook:  #1877f2;
+  --color-github:    #24292e;
+  --color-linkedin:  #0a66c2;
+
+  /* Ombres */
+  --shadow-sm:  0 2px 8px rgba(108, 99, 255, 0.08);
+  --shadow-md:  0 8px 32px rgba(108, 99, 255, 0.15);
+  --shadow-lg:  0 20px 60px rgba(108, 99, 255, 0.2);
+
+  /* Typographie */
+  --font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-sm:   0.875rem;  /* 14px */
+  --font-base: 1rem;      /* 16px */
+  --font-lg:   1.125rem;  /* 18px */
+  --font-xl:   1.5rem;    /* 24px */
+  --font-2xl:  2rem;      /* 32px */
+
+  /* Espacements */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+
+  /* Rayons */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  30px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast:   0.2s ease;
+  --transition-base:   0.3s ease;
+  --transition-slow:   0.6s ease-in-out;
+  --transition-toggle: 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ──────────────────────────────────────────────
+   2. RESET & BASE
+   ────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Accessibilité : focus visible */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Classe utilitaire : cacher visuellement (accessible) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ──────────────────────────────────────────────
+   3. FOND ANIMÉ — bulles décoratives
+   ────────────────────────────────────────────── */
+.bg-bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-bubbles span {
+  position: absolute;
+  bottom: -150px;
+  border-radius: 50%;
+  opacity: 0.12;
+  animation: floatUp 18s infinite ease-in;
+  background: var(--color-primary);
+}
+
+.bg-bubbles span:nth-child(1) { left: 5%;  width: 80px;  height: 80px;  animation-delay: 0s;   animation-duration: 18s; }
+.bg-bubbles span:nth-child(2) { left: 20%; width: 140px; height: 140px; animation-delay: 3s;   animation-duration: 22s; background: var(--color-accent); }
+.bg-bubbles span:nth-child(3) { left: 40%; width: 60px;  height: 60px;  animation-delay: 6s;   animation-duration: 16s; }
+.bg-bubbles span:nth-child(4) { left: 60%; width: 120px; height: 120px; animation-delay: 1.5s; animation-duration: 20s; background: var(--color-primary-light); }
+.bg-bubbles span:nth-child(5) { left: 75%; width: 90px;  height: 90px;  animation-delay: 8s;   animation-duration: 24s; background: var(--color-accent); }
+.bg-bubbles span:nth-child(6) { left: 90%; width: 50px;  height: 50px;  animation-delay: 4s;   animation-duration: 15s; }
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 0.12; }
+  50%  { opacity: 0.08; }
+  100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+}
+
+/* Animation du gradient de fond */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #e8eaff 0%, #c9d6ff 40%, #f0e6ff 70%, #fce4ec 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ──────────────────────────────────────────────
+   4. CONTENEUR PRINCIPAL
+   ────────────────────────────────────────────── */
+.container {
+  position: relative;
+  width: min(900px, calc(100vw - 2rem));
+  height: min(600px, calc(100vh - 2rem));
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ──────────────────────────────────────────────
+   5. FORM-BOX (panneau formulaire)
+   ────────────────────────────────────────────── */
+.form-box {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg) var(--space-xl);
+  z-index: 1;
+  overflow-y: auto;
+  transition:
+    right var(--transition-slow) 1.2s,
+    visibility 0s 1s;
+}
+
+/* Scroll discret dans les formulaires longs */
+.form-box::-webkit-scrollbar { width: 4px; }
+.form-box::-webkit-scrollbar-track { background: transparent; }
+.form-box::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-full); }
+
+/* Le formulaire d'inscription est caché par défaut */
+.form-box.register {
+  visibility: hidden;
+}
+
+/* Lors du basculement */
+.container.active .form-box {
+  right: 50%;
+}
+.container.active .form-box.register {
+  visibility: visible;
+}
+
+form {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* ──────────────────────────────────────────────
+   6. EN-TÊTE DE FORMULAIRE
+   ────────────────────────────────────────────── */
+.form-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.3);
+}
+
+.logo-icon i {
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+.form-header h1 {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+}
+
+.form-subtitle {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* ──────────────────────────────────────────────
+   7. GROUPES D'INPUTS
+   ────────────────────────────────────────────── */
+.input-group {
+  margin-bottom: var(--space-md);
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 13px 48px 13px 18px;
+  background: var(--color-input-bg);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-base);
+  font-weight: 500;
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.input-box input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.input-box input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+/* État erreur */
+.input-box input.is-invalid {
+  border-color: var(--color-error);
+  background: #fff5f5;
+}
+.input-box input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* État succès */
+.input-box input.is-valid {
+  border-color: var(--color-success);
+}
+.input-box input.is-valid:focus {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+/* Icône décorative (droite) */
+.input-icon {
+  position: absolute;
+  right: 14px;
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.input-box input:focus ~ .input-icon {
+  color: var(--color-primary);
+}
+
+/* Bouton voir/cacher mot de passe */
+.toggle-pwd {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.toggle-pwd:hover { color: var(--color-primary); }
+.toggle-pwd:focus-visible { outline: 2px solid var(--color-primary); }
+
+/* Message d'erreur inline */
+.error-msg {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-error);
+  margin-top: var(--space-xs);
+  min-height: 16px;
+  padding-left: 4px;
+}
+
+/* ──────────────────────────────────────────────
+   8. OPTIONS FORMULAIRE (remember me + forgot)
+   ────────────────────────────────────────────── */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  user-select: none;
+}
+
+.remember-me input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: var(--font-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+.forgot-link:hover { color: var(--color-primary-dark); text-decoration: underline; }
+
+/* ──────────────────────────────────────────────
+   9. CGU (Terms)
+   ────────────────────────────────────────────── */
+.terms-group {
+  margin-bottom: var(--space-md);
+}
+
+.terms-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.terms-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.terms-label a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+.terms-label a:hover { text-decoration: underline; }
+
+/* ──────────────────────────────────────────────
+   10. BOUTON PRINCIPAL
+   ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg);
+  height: 50px;
+  font-family: var(--font-family);
+  font-size: var(--font-base);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bouton primaire */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-text-light);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.45);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.3);
+}
+
+/* État désactivé + loading */
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Ripple effect sur clic */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  transform: scale(0);
+  border-radius: var(--radius-md);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+.btn:active::after {
+  transform: scale(2);
+  opacity: 0;
+  transition: 0s;
+}
+
+/* Loader (spinner) dans le bouton */
+.btn-loader {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.btn.loading .btn-text   { opacity: 0.6; }
+.btn.loading .btn-loader { display: block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Bouton outline (panneaux toggle) */
+.btn-outline {
+  background: transparent;
+  color: var(--color-text-light);
+  border: 2px solid rgba(255,255,255,0.8);
+  width: 180px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ──────────────────────────────────────────────
+   11. TOAST / NOTIFICATION
+   ────────────────────────────────────────────── */
+.toast {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  margin-top: var(--space-sm);
+  animation: slideDown 0.3s ease;
+}
+
+.toast.show { display: flex; }
+
+.toast.success {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+.toast.success::before { content: '✓'; font-weight: 700; }
+
+.toast.error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+.toast.error::before { content: '✕'; font-weight: 700; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ──────────────────────────────────────────────
+   12. SÉPARATEUR
+   ────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ──────────────────────────────────────────────
+   13. ICÔNES RÉSEAUX SOCIAUX
+   ────────────────────────────────────────────── */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1.3rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: transform var(--transition-fast), background var(--transition-fast),
+              color var(--transition-fast), border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.social-btn:hover { transform: translateY(-3px); }
+
+.social-btn.google:hover {
+  background: var(--color-google);
+  border-color: var(--color-google);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(219, 68, 55, 0.4);
+}
+.social-btn.facebook:hover {
+  background: var(--color-facebook);
+  border-color: var(--color-facebook);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
+}
+.social-btn.github:hover {
+  background: var(--color-github);
+  border-color: var(--color-github);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(36, 41, 46, 0.4);
+}
+.social-btn.linkedin:hover {
+  background: var(--color-linkedin);
+  border-color: var(--color-linkedin);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.4);
+}
+
+/* ──────────────────────────────────────────────
+   14. FORCE MOT DE PASSE
+   ────────────────────────────────────────────── */
+.password-strength {
+  margin-top: var(--space-sm);
+  display: none;
+}
+
+.password-strength.visible { display: block; }
+
+.strength-bar {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-xs);
+}
+
+.strength-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.strength-fill.weak     { width: 25%; background: var(--color-error); }
+.strength-fill.fair     { width: 50%; background: var(--color-warning); }
+.strength-fill.good     { width: 75%; background: #84cc16; }
+.strength-fill.strong   { width: 100%; background: var(--color-success); }
+
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.strength-fill.weak   ~ .strength-label { color: var(--color-error); }
+.strength-fill.fair   ~ .strength-label { color: var(--color-warning); }
+.strength-fill.good   ~ .strength-label { color: #65a30d; }
+.strength-fill.strong ~ .strength-label { color: var(--color-success); }
+
+/* ──────────────────────────────────────────────
+   15. TOGGLE BOX (panneau coulissant)
+   ────────────────────────────────────────────── */
+.toggle-box {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Pseudo-élément = l'arrière-plan violet qui glisse */
+.toggle-box::before {
+  content: '';
+  position: absolute;
+  left: -250%;
+  top: 0;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 50%, #4c3fbf 100%);
+  border-radius: 0 150px 150px 0 / 0 50% 50% 0;
+  z-index: 2;
+  transition: left 1.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.container.active .toggle-box::before {
+  left: 50%;
+  border-radius: 150px 0 0 150px / 50% 0 0 50%;
+}
+
+/* Panneaux texte */
+.toggle-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: all;
+  transition: var(--transition-slow);
+}
+
+.toggle-content {
+  text-align: center;
+  padding: var(--space-xl);
+  max-width: 280px;
+}
+
+.toggle-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.toggle-content h2 {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.toggle-content p {
+  font-size: var(--font-sm);
+  opacity: 0.85;
+  margin-bottom: var(--space-xl);
+  line-height: 1.6;
+}
+
+/* Panneau gauche */
+.toggle-panel.toggle-left {
+  left: 0;
+  transition-delay: 1.2s;
+}
+.container.active .toggle-panel.toggle-left {
+  left: -50%;
+  transition-delay: 0.6s;
+}
+
+/* Panneau droit */
+.toggle-panel.toggle-right {
+  right: -50%;
+  transition-delay: 0.6s;
+}
+.container.active .toggle-panel.toggle-right {
+  right: 0;
+  transition-delay: 1.2s;
+}
+
+/* ──────────────────────────────────────────────
+   16. ANIMATION D'ENTRÉE INITIALE
+   ────────────────────────────────────────────── */
+.container {
+  animation: containerIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes containerIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ──────────────────────────────────────────────
+   17. RESPONSIVE — TABLETTE (max 768px)
+   ────────────────────────────────────────────── */
+@media screen and (max-width: 768px) {
+  .container {
+    width: calc(100vw - 1.5rem);
+    height: auto;
+    min-height: min(680px, calc(100vh - 1.5rem));
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ──────────────────────────────────────────────
+   18. RESPONSIVE — MOBILE (max 650px)
+   ────────────────────────────────────────────── */
+@media screen and (max-width: 650px) {
+  body {
+    align-items: flex-end;
+    padding-bottom: 0;
+    overflow: auto;
+  }
+
+  .container {
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Formulaires empilés verticalement ── */
+  .form-box {
+    position: relative;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    height: auto;
+    min-height: 70dvh;
+    padding: var(--space-xl) var(--space-lg);
+    order: 2;
+    overflow: visible;
+  }
+
+  /* Cacher le formulaire register par défaut */
+  .form-box.register {
+    display: none;
+  }
+  .container.active .form-box.login {
+    display: none;
+  }
+  .container.active .form-box.register {
+    display: flex;
+    visibility: visible;
+  }
+
+  /* ── Toggle box mobile ── */
+  .toggle-box {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 30dvh;
+    order: 1;
+    pointer-events: all;
+  }
+
+  /* Arrière-plan mobile — couvre tout le toggle-box */
+  .toggle-box::before {
+    position: absolute;
+    left: 0 !important;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 !important;
+    transition: none;
+  }
+
+  .toggle-panel {
+    width: 100%;
+    height: 100%;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    transition: none;
+  }
+
+  /* Panneau droit masqué par défaut */
+  .toggle-panel.toggle-right {
+    display: none;
+  }
+  .container.active .toggle-panel.toggle-left {
+    display: none;
+  }
+  .container.active .toggle-panel.toggle-right {
+    display: flex;
+  }
+
+  .toggle-icon { font-size: 2rem; margin-bottom: var(--space-sm); }
+
+  .toggle-content h2 { font-size: var(--font-lg); }
+  .toggle-content p  { margin-bottom: var(--space-lg); }
+
+  .btn-outline { width: 160px; height: 42px; font-size: var(--font-sm); }
+
+  /* ── Formulaires compacts sur mobile ── */
+  .form-header h1 { font-size: 1.6rem; }
+  .logo-icon      { width: 44px; height: 44px; }
+  .logo-icon i    { font-size: 1.3rem; }
+
+  .input-box input { padding: 11px 42px 11px 14px; font-size: 0.95rem; }
+
+  .social-icons { gap: var(--space-xs); }
+  .social-btn   { width: 40px; height: 40px; font-size: 1.1rem; }
+
+  .btn-primary { height: 46px; font-size: 0.95rem; }
+}
+
+/* ──────────────────────────────────────────────
+   19. RESPONSIVE — PETIT MOBILE (max 380px)
+   ────────────────────────────────────────────── */
+@media screen and (max-width: 380px) {
+  .form-box { padding: var(--space-lg) var(--space-md); }
+  .form-header h1 { font-size: 1.4rem; }
+  .form-options { flex-direction: column; align-items: flex-start; }
+}
+
+/* ──────────────────────────────────────────────
+   20. PRÉFÉRENCE : RÉDUCTION DES ANIMATIONS
+   ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   21. MODE SOMBRE (optionnel — auto OS)
+   ────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text:       #f1f1f1;
+    --color-text-muted: #a0a0b8;
+    --color-surface:    #1a1a2e;
+    --color-input-bg:   #16213e;
+    --color-border:     #2d2d4e;
+    --color-bg:         #0f0f1a;
+  }
+
+  .social-btn       { color: #e0e0f0; }
+  .toggle-panel h2,
+  .toggle-panel p   { color: #fff; }
+  .btn-outline      { color: #fff; border-color: rgba(255,255,255,0.7); }
+}

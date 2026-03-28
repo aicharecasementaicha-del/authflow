@@ -1,0 +1,20 @@
+# Système
+.DS_Store
+Thumbs.db
+*.log
+
+# Éditeurs
+.vscode/
+.idea/
+*.suo
+*.swp
+*.swo
+
+# Variables d'environnement
+.env
+.env.local
+
+# Backend (si PHP/Node ajouté plus tard)
+vendor/
+node_modules/
+composer.lock
