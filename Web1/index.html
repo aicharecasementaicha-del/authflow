@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITA HALIDOU AICHA | IT & Cybersécurité</title>
+
+  <meta name="description" content="Portfolio professionnel de SITA HALIDOU AICHA – Technicienne IT spécialisée en support informatique et cybersécurité à Niamey.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    header {
+      background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e293b);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn-primary {
+      padding: 12px 28px;
+      font-weight: 600;
+      border-radius: 9999px;
+      background: linear-gradient(45deg, #38bdf8, #22c55e);
+      color: #0f172a;
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 scroll-smooth">
+
+<!-- NAV -->
+<nav class="fixed w-full z-50 bg-gray-900/95 backdrop-blur flex justify-between items-center px-6 md:px-10 py-4 shadow-lg">
+  <div class="text-xl font-bold text-sky-400">AICHA</div>
+  <ul class="hidden md:flex gap-8">
+    <li><a href="#about" class="hover:text-green-400">À propos</a></li>
+    <li><a href="#skills" class="hover:text-green-400">Compétences</a></li>
+    <li><a href="#projects" class="hover:text-green-400">Projets</a></li>
+    <li><a href="#certifications" class="hover:text-green-400">Certifications</a></li>
+    <li><a href="#contact" class="hover:text-green-400">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="h-screen flex flex-col justify-center items-center text-center px-6">
+  <h1 class="text-4xl md:text-6xl font-extrabold text-sky-400 mb-4">
+    SITA HALIDOU AICHA
+  </h1>
+  <p class="text-lg md:text-2xl mb-3" data-aos="fade-up">
+    Technicienne IT • Cybersécurité • Support & Sécurité des Systèmes
+  </p>
+  <p class="text-gray-300 mb-8" data-aos="fade-up" data-aos-delay="150">
+    Basée à Niamey, Niger – orientée fiabilité, performance et protection des infrastructures numériques.
+  </p>
+  <a href="#contact" class="btn-primary" data-aos="fade-up" data-aos-delay="250">
+    Me contacter
+  </a>
+</header>
+
+<main>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-5xl mx-auto px-6 py-24 flex flex-col md:flex-row items-center gap-10" data-aos="fade-up">
+  <img src="images/moi.jpeg" class="w-48 h-48 rounded-full border-4 border-sky-400 object-cover">
+  <div>
+    <h2 class="text-3xl font-bold text-sky-400 mb-4">À propos</h2>
+    <p class="mb-4">
+      Technicienne IT spécialisée en support informatique et cybersécurité, j’interviens sur l’installation,
+      la maintenance et la sécurisation des systèmes informatiques.
+    </p>
+    <p class="mb-4">
+      Mon profil combine assistance technique, administration réseau de base,
+      développement orienté objet en C++ et gestion de bases de données MySQL.
+    </p>
+    <p>
+      Certifiée en Ethical Hacking, je développe mes compétences en analyse de vulnérabilités
+      et en protection des systèmes contre les menaces numériques.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="bg-gray-800 py-24" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center text-sky-400 mb-12">Compétences Techniques</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="bg-gray-700 p-6 rounded-xl">
+        <h3 class="font-semibold mb-3">Support & Maintenance IT</h3>
+        <p>Installation Windows, diagnostic matériel/logiciel, gestion des incidents, maintenance préventive.</p>
+      </div>
+
+      <div class="bg-gray-700 p-6 rounded-xl">
+        <h3 class="font-semibold mb-3">Réseaux</h3>
+        <p>Configuration routeurs, résolution problèmes réseau, sécurisation Wi-Fi, notions TCP/IP.</p>
+      </div>
+
+      <div class="bg-gray-700 p-6 rounded-xl">
+        <h3 class="font-semibold mb-3">Développement</h3>
+        <p>C++ orienté objet, gestion fichiers, validation des données, logique applicative sécurisée.</p>
+      </div>
+
+      <div class="bg-gray-700 p-6 rounded-xl">
+        <h3 class="font-semibold mb-3">Bases de Données</h3>
+        <p>MySQL, requêtes CRUD, gestion utilisateurs, structuration et sécurisation des données.</p>
+      </div>
+
+      <div class="bg-gray-700 p-6 rounded-xl">
+        <h3 class="font-semibold mb-3">Cybersécurité</h3>
+        <p>Analyse de vulnérabilités, bonnes pratiques, sensibilisation aux risques, sécurité des systèmes.</p>
+      </div>
+
+      <div class="bg-gray-700 p-6 rounded-xl">
+        <h3 class="font-semibold mb-3">Outils</h3>
+        <p>Windows, notions Linux, GitHub, environnements de développement.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="max-w-6xl mx-auto px-6 py-24" data-aos="fade-up">
+  <h2 class="text-3xl font-bold text-center text-sky-400 mb-12">Projets</h2>
+
+  <div class="grid md:grid-cols-2 gap-10">
+
+    <div class="bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold mb-3">Système sécurisé de transfert d'argent</h3>
+      <p>Application C++ simulant un système de transfert sécurisé entre comptes.</p>
+      <ul class="list-disc list-inside mt-3 text-sm">
+        <li>Authentification basique</li>
+        <li>Validation des soldes</li>
+        <li>Structure orientée objet</li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold mb-3">Gestion de comptes bancaires</h3>
+      <p>Application console C++ pour gestion d’opérations bancaires pédagogiques.</p>
+      <ul class="list-disc list-inside mt-3 text-sm">
+        <li>Dépôts et retraits sécurisés</li>
+        <li>Sauvegarde via fichiers</li>
+        <li>Organisation POO</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="bg-gray-800 py-24 text-center" data-aos="fade-up">
+  <h2 class="text-3xl font-bold text-sky-400 mb-6">Certifications</h2>
+  <p>Certification Ethical Hacking</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="max-w-5xl mx-auto px-6 py-24 text-center" data-aos="fade-up">
+  <h2 class="text-3xl font-bold text-sky-400 mb-6">Contact</h2>
+  <p class="mb-4">Ouverte aux opportunités en IT et cybersécurité.</p>
+  <p>Email : <a href="mailto:aicharecasementaicha@gmail.com" class="text-sky-400 underline">aicharecasementaicha@gmail.com</a></p>
+  <p>Téléphone : +227 95 28 28 96</p>
+</section>
+
+</main>
+
+<footer class="bg-gray-800 text-center py-6 text-sm">
+  © 2026 SITA HALIDOU AICHA • Tous droits réservés
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,
+  once: true
+});
+</script>
+
+</body>
+</html>
